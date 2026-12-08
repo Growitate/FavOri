@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   Mail,
@@ -18,6 +19,7 @@ import {
 } from 'lucide-react';
 import { buildWhatsAppQuoteUrl, SITE } from '../data/site';
 import { IMAGES } from '../data/images';
+import { WOOL_MATERIALS } from '../data/products';
 import { usePageSEO } from '../hooks/usePageSEO';
 import { Button } from '../components/Button';
 import { CursorGlowCard } from '../components/CursorGlowCard';
@@ -84,6 +86,10 @@ function FloatingField({
 
 export function ContactPage() {
   const prefersReduced = useReducedMotion();
+  const [searchParams] = useSearchParams();
+  const validMaterialNames = WOOL_MATERIALS.map((m) => m.name);
+  const rawParamMaterial = searchParams.get('material') || '';
+  const initialMaterial = validMaterialNames.includes(rawParamMaterial) ? rawParamMaterial : '';
 
   usePageSEO({
     title: 'Contact & Request a Quote',
@@ -98,6 +104,7 @@ export function ContactPage() {
     email: '',
     phone: '',
     requirementType: 'Commercial',
+    material: initialMaterial,
     quantity: '',
     message: '',
   });
@@ -106,6 +113,13 @@ export function ContactPage() {
   const [touched, setTouched] = useState({});
   const [status, setStatus] = useState('idle'); // 'idle' | 'loading' | 'success'
   const [whatsappUrl, setWhatsappUrl] = useState('');
+
+  useEffect(() => {
+    const paramMaterial = searchParams.get('material') || '';
+    if (paramMaterial && validMaterialNames.includes(paramMaterial)) {
+      setForm((prev) => ({ ...prev, material: paramMaterial }));
+    }
+  }, [searchParams]);
 
   const validateValues = (vals) => {
     const next = {};
@@ -170,6 +184,7 @@ export function ContactPage() {
       `Email: ${form.email.trim()}`,
       `Phone: ${form.phone.trim()}`,
       `Requirement Type: ${form.requirementType}`,
+      `Preferred Material: ${form.material || 'Not specified'}`,
       `Estimated Quantity: ${form.quantity.trim() || 'Not specified'}`,
       `Design Reference File: ${
         designFile ? `${designFile.name} (${designFile.sizeKb} KB - will attach directly)` : 'None attached'
@@ -196,6 +211,7 @@ export function ContactPage() {
       email: '',
       phone: '',
       requirementType: 'Commercial',
+      material: '',
       quantity: '',
       message: '',
     });
@@ -367,6 +383,28 @@ export function ContactPage() {
                         value={form.quantity}
                         onChange={handleFieldChange('quantity')}
                       />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contact-material"
+                        className="block text-xs font-medium text-ink-soft mb-1.5"
+                      >
+                        Preferred Wool / Material (Optional)
+                      </label>
+                      <select
+                        id="contact-material"
+                        value={form.material}
+                        onChange={handleFieldChange('material')}
+                        className="w-full rounded-2xl bg-bg px-4 py-3.5 text-sm sm:text-base text-ink focus:outline-none focus:ring-2 focus:ring-forest transition-shadow"
+                      >
+                        <option value="">Any / Discuss with team</option>
+                        {WOOL_MATERIALS.map((m) => (
+                          <option key={m.id} value={m.name}>
+                            {m.name}
+                          </option>
+                        ))}
+                      </select>
                     </div>
 
                     <FloatingField

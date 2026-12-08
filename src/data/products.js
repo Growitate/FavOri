@@ -204,3 +204,76 @@ export const PRODUCTS = [
     },
   },
 ];
+
+export const WOOL_MATERIALS = [
+  {
+    id: 'new-zealand-wool',
+    index: '01',
+    name: 'New Zealand Wool',
+    category: 'Pure Wool',
+    description: 'Long-staple, ultra-soft, high-resilience luxury wool.',
+  },
+  {
+    id: 'indian-fine-wool',
+    index: '02',
+    name: 'Indian Fine Wool',
+    category: 'Pure Wool',
+    description: 'Durable, lustrous heritage yarn ideal for dense weaves.',
+  },
+  {
+    id: 'viscose',
+    index: '03',
+    name: 'Viscose',
+    category: 'Cellulose & Sheen',
+    description: 'Silky surface sheen with smooth, fluid drape.',
+  },
+  {
+    id: 'tencel',
+    index: '04',
+    name: 'Tencel',
+    category: 'Cellulose & Sheen',
+    description: 'Eco-friendly, silky-soft botanical cellulose fiber.',
+  },
+  {
+    id: 'blended',
+    index: '05',
+    name: 'Blended',
+    category: 'Signature Blend',
+    description: 'Custom multi-fiber blends balanced for texture and value.',
+  },
+  {
+    id: 'new-zealand-viscose-wool',
+    index: '06',
+    name: 'New Zealand Viscose Wool',
+    category: 'Signature Blend',
+    description: 'Plush wool warmth accented with luminous viscose luster.',
+  },
+  {
+    id: 'botanical-silk',
+    index: '07',
+    name: 'Botanical Silk',
+    category: 'Cellulose & Sheen',
+    description: 'Plant-derived silk sheen for refined tonal highlights.',
+  },
+  {
+    id: '2-ply',
+    index: '08',
+    name: '2-Ply',
+    category: 'Yarn Construction',
+    description: 'Tightly twisted double-strand yarn for crisp definition.',
+  },
+  {
+    id: 'bamboo-wool',
+    index: '09',
+    name: 'Bamboo Wool',
+    category: 'Signature Blend',
+    description: 'Soft, naturally luminous wool-and-bamboo fiber blend.',
+  },
+  {
+    id: 'hand-spun-wool',
+    index: '10',
+    name: 'Hand-Spun Wool',
+    category: 'Artisanal Wool',
+    description: 'Artisanal organic texture with rich natural abrash.',
+  },
+];

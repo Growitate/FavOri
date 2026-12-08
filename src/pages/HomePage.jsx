@@ -12,6 +12,7 @@ import { TrustSection } from '../components/TrustSection';
 import { CtaBanner } from '../components/CtaBanner';
 import { ProductCard } from '../components/ProductCard';
 import { ProductModal } from '../components/ProductModal';
+import { MaterialsSection } from '../components/MaterialsSection';
 
 const USP_ICONS = {
   Compass,
@@ -372,6 +373,8 @@ export function HomePage() {
               />
             ))}
           </div>
+
+          <MaterialsSection variant="compact" />
         </div>
       </section>
 

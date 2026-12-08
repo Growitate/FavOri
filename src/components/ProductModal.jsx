@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { X, CheckCircle2, MessageCircle, Mail, Loader2 } from 'lucide-react';
 import { buildMailtoQuoteUrl, buildWhatsAppQuoteUrl } from '../data/site';
+import { WOOL_MATERIALS } from '../data/products';
 import { SmartImage } from './SmartImage';
 import { Button } from './Button';
 
@@ -12,6 +13,7 @@ export function ProductModal({ product, onClose }) {
     name: '',
     email: '',
     phone: '',
+    material: '',
     quantity: '',
     notes: '',
   });
@@ -27,6 +29,7 @@ export function ProductModal({ product, onClose }) {
       name: '',
       email: '',
       phone: '',
+      material: '',
       quantity: '',
       notes: `Interested in bulk production for ${product.name}.`,
     });
@@ -65,6 +68,7 @@ export function ProductModal({ product, onClose }) {
     const summary = [
       `Hello FavOri Expo, I would like a bulk quote:`,
       `Product: ${product.name}`,
+      `Preferred Material: ${form.material || 'To be discussed'}`,
       `Name: ${form.name.trim()}`,
       `Email: ${form.email.trim()}`,
       `Phone: ${form.phone.trim()}`,
@@ -272,6 +276,25 @@ export function ProductModal({ product, onClose }) {
                         className="w-full rounded-2xl bg-bg px-4 py-2.5 text-sm text-ink placeholder:text-ink-soft/60 focus:outline-none focus:ring-2 focus:ring-forest"
                       />
                     </div>
+                  </div>
+
+                  <div>
+                    <label htmlFor="modal-material" className="block text-xs font-medium text-ink-soft mb-1">
+                      Preferred Wool / Material (Optional)
+                    </label>
+                    <select
+                      id="modal-material"
+                      value={form.material}
+                      onChange={(e) => setForm({ ...form, material: e.target.value })}
+                      className="w-full rounded-2xl bg-bg px-4 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest"
+                    >
+                      <option value="">Any / Discuss with team</option>
+                      {WOOL_MATERIALS.map((m) => (
+                        <option key={m.id} value={m.name}>
+                          {m.name}
+                        </option>
+                      ))}
+                    </select>
                   </div>
 
                   <div>

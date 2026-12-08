@@ -6,6 +6,7 @@ import { IMAGES } from '../data/images';
 import { usePageSEO } from '../hooks/usePageSEO';
 import { ProductCard } from '../components/ProductCard';
 import { ProductModal } from '../components/ProductModal';
+import { MaterialsSection } from '../components/MaterialsSection';
 import { Button } from '../components/Button';
 
 export function ProductsPage() {
@@ -126,6 +127,8 @@ export function ProductsPage() {
               ))}
             </AnimatePresence>
           </motion.div>
+
+          <MaterialsSection variant="full" />
 
           {/* Don't see your design banner */}
           <motion.div
