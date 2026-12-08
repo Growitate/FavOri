@@ -77,12 +77,21 @@ export function HomePage() {
 
             {/* Foreground Typography + Glass CTA (z-20 above the room) */}
             <div className="relative z-20 w-full pt-4 sm:pt-8">
+              <motion.span
+                initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+                className="inline-block mb-3 text-[11px] sm:text-xs uppercase tracking-[0.22em] font-medium text-cream/85"
+              >
+                {HOME_DATA.hero.eyebrow}
+              </motion.span>
+
               <motion.h1
                 initial={prefersReduced ? false : { opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                className="font-display font-bold lowercase text-[#F4EFE8] tracking-[-0.04em] leading-[0.9] select-none sm:whitespace-nowrap"
-                style={{ fontSize: 'clamp(3.35rem, 9.2vw, 8.75rem)' }}
+                className="font-brand font-bold text-[#F4EFE8] tracking-[-0.015em] leading-[1.02] select-none sm:whitespace-nowrap"
+                style={{ fontSize: 'clamp(2.55rem, 7.6vw, 6.75rem)' }}
               >
                 {HOME_DATA.hero.wordmark}
               </motion.h1>
@@ -153,16 +162,30 @@ export function HomePage() {
                     <h2 className="font-sans text-lg sm:text-xl font-medium text-ink mb-3 group-hover:text-forest transition-colors">
                       {card.title}
                     </h2>
-                    <div className="aspect-[16/10] rounded-[18px] overflow-hidden shadow-[0_14px_32px_-20px_rgba(0,0,0,0.22)]">
-                      <SmartImage
-                        src={card.image.url}
-                        alt={card.image.alt}
-                        width={card.image.width}
-                        height={card.image.height}
-                        className="w-full h-full"
-                        imgClassName="group-hover:scale-105 transition-transform duration-500 ease-out"
-                      />
-                    </div>
+                    {card.id === 'custom-design' ? (
+                      <div className="aspect-[16/10] rounded-[18px] overflow-hidden bg-forest woven-texture-light p-4 sm:p-5 flex items-center justify-center shadow-[0_14px_32px_-20px_rgba(0,0,0,0.22)]">
+                        <img
+                          src={card.image.url}
+                          alt={card.image.alt}
+                          width={card.image.width}
+                          height={card.image.height}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-full object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.42)] group-hover:scale-105 transition-transform duration-500 ease-out select-none"
+                        />
+                      </div>
+                    ) : (
+                      <div className="aspect-[16/10] rounded-[18px] overflow-hidden shadow-[0_14px_32px_-20px_rgba(0,0,0,0.22)]">
+                        <SmartImage
+                          src={card.image.url}
+                          alt={card.image.alt}
+                          width={card.image.width}
+                          height={card.image.height}
+                          className="w-full h-full"
+                          imgClassName="group-hover:scale-105 transition-transform duration-500 ease-out"
+                        />
+                      </div>
+                    )}
                   </Link>
                 </motion.div>
               ))}
@@ -234,13 +257,26 @@ export function HomePage() {
               className="lg:col-span-6"
             >
               <div className="rounded-[28px] sm:rounded-[34px] bg-surface p-3 sm:p-4 card-shadow-lg">
-                <div className="aspect-[4/3] rounded-[22px] sm:rounded-[26px] overflow-hidden">
-                  <SmartImage
-                    src={HOME_DATA.whatWeDo.image.url}
-                    alt={HOME_DATA.whatWeDo.image.alt}
-                    width={HOME_DATA.whatWeDo.image.width}
-                    height={HOME_DATA.whatWeDo.image.height}
-                    className="w-full h-full"
+                <div className="aspect-[9/16] md:aspect-video rounded-[22px] sm:rounded-[26px] overflow-hidden bg-ink/5">
+                  <video
+                    src="/images/craft-desktop.mp4"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    aria-label={HOME_DATA.whatWeDo.image.alt}
+                    className="hidden md:block w-full h-full object-cover"
+                  />
+                  <video
+                    src="/images/craft-mobile.mp4"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    aria-label={HOME_DATA.whatWeDo.image.alt}
+                    className="block md:hidden w-full h-full object-cover"
                   />
                 </div>
               </div>

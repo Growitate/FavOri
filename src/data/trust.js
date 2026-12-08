@@ -2,17 +2,18 @@
  * Verified trust metrics, partner categories, and trust badges for FavOri Expo.
  */
 export const TRUST_DATA = {
-  heading: 'Trusted by businesses and homes',
-  subtitle: 'Built for interior architects, hospitality groups, and wholesale buyers worldwide.',
+  heading: 'Trusted by global trade & design buyers',
+  subtitle:
+    'Welcoming carpet sourcing and customized product development enquiries from international buyers worldwide.',
 
-  // Partner segment wordmarks (greyscale by default, shift to warm palette on hover)
+  // International buyer segments from the FavOri Expo catalogue
   partnerPlaceholders: [
-    { id: 'atelier-nord', name: 'Atelier Studio', category: 'Interior Architecture' },
-    { id: 'veranda-hotels', name: 'Boutique Hospitality', category: 'Hotel Group' },
-    { id: 'meridian-spaces', name: 'Commercial Spaces', category: 'Corporate Procurement' },
-    { id: 'casa-terra', name: 'Residential Collective', category: 'Design Trade' },
-    { id: 'lumen-venues', name: 'Grand Venues', category: 'Hospitality' },
-    { id: 'kraft-trade', name: 'Global Flooring Trade', category: 'Wholesale Partner' },
+    { id: 'importers', name: 'Importers', category: 'Global Sourcing' },
+    { id: 'wholesalers', name: 'Wholesalers', category: 'Bulk Distribution' },
+    { id: 'retailers', name: 'Retailers', category: 'Curated Collections' },
+    { id: 'interior-designers', name: 'Interior Designers', category: 'Bespoke Projects' },
+    { id: 'distributors', name: 'Distributors', category: 'Regional Supply' },
+    { id: 'private-label', name: 'Private-Label Brands', category: 'Custom Development' },
   ],
 
   // 4 animated stat counters on scroll.
@@ -51,21 +52,21 @@ export const TRUST_DATA = {
   // Trust & capability badges
   trustBadges: [
     {
-      id: 'trade-rating',
-      title: 'Client Rating: 4–5 ★ (Good)',
-      detail: 'Trusted feedback from trade & bulk buyers',
-      icon: 'Star',
+      id: 'iso-certified',
+      title: 'ISO Certified Manufacturer',
+      detail: 'GST & IEC registered Indian carpet exporter',
+      icon: 'BadgeCheck',
     },
     {
       id: 'loom-verified',
       title: 'Artisan-Direct Manufacturing',
-      detail: 'No middlemen, direct loom supervision',
+      detail: 'Bhadohi weaving hub, direct loom supervision',
       icon: 'ShieldCheck',
     },
     {
       id: 'custom-sampling',
       title: 'Strike-Off Sampling Ready',
-      detail: 'Pre-production dye & weave approval',
+      detail: 'Pre-production CAD, dye & weave approval',
       icon: 'Layers',
     },
     {

@@ -11,9 +11,13 @@ import { Button } from '../components/Button';
 export function ProductsPage() {
   const prefersReduced = useReducedMotion();
   const [searchParams, setSearchParams] = useSearchParams();
-  const initialCategory = PRODUCT_CATEGORIES.includes(searchParams.get('category'))
-    ? searchParams.get('category')
-    : 'All';
+  const normalizeCategory = (raw) => {
+    if (!raw) return 'All';
+    if (raw === 'Custom') return 'Custom Designed';
+    return PRODUCT_CATEGORIES.includes(raw) ? raw : 'All';
+  };
+
+  const initialCategory = normalizeCategory(searchParams.get('category'));
 
   const [activeCategory, setActiveCategory] = useState(initialCategory);
   const [selectedProduct, setSelectedProduct] = useState(null);
@@ -21,15 +25,15 @@ export function ProductsPage() {
   usePageSEO({
     title: 'Products | Handmade Carpets Crafted in Bulk',
     description:
-      'Explore six specialized handmade carpet categories from FavOri Expo: hand-knotted, hand-tufted, flatweave dhurries & kilims, custom logo, hospitality, and runners.',
+      'Explore nine handmade carpet categories from FavOri Expo: hand-knotted, hand-tufted, handloom, Indo-Nepali & Tibetan, flatweave dhurries & kilims, modern abstract, traditional & oriental, floral & geometric, and custom-designed carpets.',
     path: '/products',
-    ogImage: IMAGES.productHandKnotted.url,
+    ogImage: IMAGES.productHandKnottedMedallion.url,
   });
 
   useEffect(() => {
     const paramCat = searchParams.get('category');
-    if (paramCat && PRODUCT_CATEGORIES.includes(paramCat)) {
-      setActiveCategory(paramCat);
+    if (paramCat) {
+      setActiveCategory(normalizeCategory(paramCat));
     }
   }, [searchParams]);
 
@@ -65,16 +69,16 @@ export function ProductsPage() {
               Handmade carpets, crafted in bulk
             </h1>
             <p className="text-base sm:text-lg text-ink-soft leading-relaxed max-w-[60ch]">
-              Six foundational carpet categories engineered for private residences, commercial
+              Nine handmade carpet categories engineered for private residences, commercial
               hospitality spaces, and fully bespoke custom programs.
             </p>
           </motion.div>
 
-          {/* Animated Filter Chips */}
+          {/* Animated Carpet Category Filter Pills */}
           <div
             role="tablist"
             aria-label="Filter carpet categories"
-            className="mt-8 sm:mt-10 inline-flex flex-wrap items-center gap-2 rounded-full bg-surface/85 backdrop-blur-md p-1.5 card-shadow"
+            className="mt-8 sm:mt-10 flex flex-wrap items-center gap-1.5 sm:gap-2 rounded-[26px] bg-surface/85 backdrop-blur-md p-2 card-shadow"
           >
             {PRODUCT_CATEGORIES.map((cat) => {
               const isActive = activeCategory === cat;
@@ -85,7 +89,7 @@ export function ProductsPage() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => handleCategoryChange(cat)}
-                  className={`relative px-5 py-2.5 rounded-full text-sm font-medium transition-colors duration-200 cursor-pointer ${
+                  className={`relative px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors duration-200 cursor-pointer whitespace-nowrap ${
                     isActive ? 'text-surface' : 'text-ink-soft hover:text-ink'
                   }`}
                 >

@@ -2,19 +2,20 @@ import { IMAGES } from './images';
 
 export const HOME_DATA = {
   hero: {
-    wordmark: 'favori expo',
+    eyebrow: 'Crafted with Tradition. Designed for Modern Living.',
+    wordmark: 'FavOri Expo',
     subheadline:
-      'We specialize in handmade carpets manufacturing for bulk — engineered for quality, reliability, and measurable success.',
+      'Indian handmade carpets and rugs crafted for international buyers — combining traditional artisan techniques, carefully selected materials, and custom design development.',
     primaryCta: 'Request a Quote',
     secondaryCta: 'View Products',
-    floatingChip: 'Custom Designs Available',
+    floatingChip: 'Crafting Luxury Under Every Step',
     image: IMAGES.heroInterior,
   },
   peekCards: [
     {
       id: 'products',
       title: 'Products',
-      subtitle: 'Six handmade weaves crafted in bulk',
+      subtitle: 'Nine handmade carpet categories crafted in bulk',
       to: '/products',
       image: IMAGES.peekProducts,
     },
@@ -22,7 +23,7 @@ export const HOME_DATA = {
       id: 'custom-design',
       title: 'Custom Design',
       subtitle: 'Your artwork, colours & exact sizing',
-      to: '/products?category=Custom',
+      to: '/products?category=Custom+Designed',
       image: IMAGES.peekCustomDesign,
     },
     {
@@ -110,9 +111,9 @@ export const HOME_DATA = {
     ],
   },
   ctaBanner: {
-    heading: "Have a design in mind? Let's make it.",
+    heading: "Let's create something beautiful together.",
     subtext:
-      'Share dimensions, mood boards, or quantity targets — our bulk carpet specialists respond promptly.',
+      'Custom designs · Customized sizes · Premium materials · Global buyer enquiries — where traditional craftsmanship meets timeless elegance.',
     buttonLabel: 'Get a Quote',
     to: '/contact',
   },

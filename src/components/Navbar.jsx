@@ -52,7 +52,7 @@ export function Navbar() {
               >
                 <BrandMark className="w-11 h-11 sm:w-12 sm:h-12" />
                 <span
-                  className={`font-display font-bold tracking-[-0.02em] text-base sm:text-lg transition-colors duration-200 ${
+                  className={`font-brand font-bold tracking-[-0.01em] text-[20px] sm:text-[23px] leading-none transition-colors duration-200 ${
                     isHeroDarkTop ? 'text-cream' : 'text-ink'
                   }`}
                 >
@@ -143,7 +143,7 @@ export function Navbar() {
                 className="inline-flex items-center gap-2.5"
               >
                 <BrandMark className="w-11 h-11" />
-                <span className="font-display font-bold tracking-[-0.02em] text-lg text-ink">
+                <span className="font-brand font-bold tracking-[-0.01em] text-[22px] leading-none text-ink">
                   {SITE.brandName}
                 </span>
               </Link>

@@ -10,8 +10,13 @@ import {
   Loader2,
   FileText,
   ArrowUpRight,
+  MapPin,
+  BadgeCheck,
+  ShieldCheck,
+  Instagram,
+  Facebook,
 } from 'lucide-react';
-import { buildMailtoQuoteUrl, buildWhatsAppQuoteUrl, SITE } from '../data/site';
+import { buildWhatsAppQuoteUrl, SITE } from '../data/site';
 import { IMAGES } from '../data/images';
 import { usePageSEO } from '../hooks/usePageSEO';
 import { Button } from '../components/Button';
@@ -97,11 +102,10 @@ export function ContactPage() {
     message: '',
   });
   const [designFile, setDesignFile] = useState(null);
-  const [channel, setChannel] = useState('whatsapp'); // 'whatsapp' | 'email'
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
   const [status, setStatus] = useState('idle'); // 'idle' | 'loading' | 'success'
-  const [compiledUrls, setCompiledUrls] = useState({ whatsapp: '', mailto: '' });
+  const [whatsappUrl, setWhatsappUrl] = useState('');
 
   const validateValues = (vals) => {
     const next = {};
@@ -174,19 +178,11 @@ export function ContactPage() {
     ].join('\n');
 
     const whatsappHref = buildWhatsAppQuoteUrl(compiledBody);
-    const mailtoHref = buildMailtoQuoteUrl(
-      `Bulk Carpet Quote Request — ${form.requirementType} (${form.name.trim()})`,
-      compiledBody
-    );
 
-    setCompiledUrls({ whatsapp: whatsappHref, mailto: mailtoHref });
+    setWhatsappUrl(whatsappHref);
     setStatus('loading');
 
-    if (channel === 'whatsapp') {
-      window.open(whatsappHref, '_blank', 'noopener,noreferrer');
-    } else {
-      window.location.href = mailtoHref;
-    }
+    window.open(whatsappHref, '_blank', 'noopener,noreferrer');
 
     setTimeout(() => {
       setStatus('success');
@@ -225,9 +221,19 @@ export function ContactPage() {
               Request a bulk quote
             </h1>
             <p className="text-base sm:text-lg text-ink-soft leading-relaxed max-w-[58ch]">
-              Tell us about your carpet requirements, dimensions, and quantity. We respond quickly
-              with sampling guidance and mill-direct pricing.
+              Tell us about your carpet requirements, dimensions, and quantity. We welcome
+              sourcing and customized product development enquiries from global buyers.
             </p>
+            <div className="flex flex-wrap items-center gap-2 pt-2">
+              {SITE.buyerSegments.map((segment) => (
+                <span
+                  key={segment}
+                  className="inline-flex items-center rounded-full bg-surface/85 border border-ink/10 px-3.5 py-1 text-xs font-medium text-forest shadow-xs"
+                >
+                  {segment}
+                </span>
+              ))}
+            </div>
           </motion.div>
         </div>
       </section>
@@ -266,16 +272,13 @@ export function ContactPage() {
                     </div>
                     <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                       <Button
-                        href={compiledUrls.whatsapp}
+                        href={whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         variant="primary"
                         icon={MessageCircle}
                       >
                         Send via WhatsApp
-                      </Button>
-                      <Button href={compiledUrls.mailto} variant="outline" icon={Mail}>
-                        Open Email Client
                       </Button>
                     </div>
                     <div className="pt-3">
@@ -295,7 +298,7 @@ export function ContactPage() {
                         Project &amp; Bulk Enquiry
                       </h2>
                       <p className="text-sm text-ink-soft">
-                        Submits directly through your choice of WhatsApp or Email.
+                        Submits directly via WhatsApp.
                       </p>
                     </div>
 
@@ -434,28 +437,10 @@ export function ContactPage() {
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
                       <div className="flex items-center gap-2 text-xs text-ink-soft">
                         <span>Send via:</span>
-                        <button
-                          type="button"
-                          onClick={() => setChannel('whatsapp')}
-                          className={`px-3 py-1.5 rounded-full font-medium transition-colors cursor-pointer ${
-                            channel === 'whatsapp'
-                              ? 'bg-forest/12 text-forest'
-                              : 'hover:bg-bg text-ink-soft'
-                          }`}
-                        >
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-medium bg-forest/12 text-forest">
+                          <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
                           WhatsApp
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setChannel('email')}
-                          className={`px-3 py-1.5 rounded-full font-medium transition-colors cursor-pointer ${
-                            channel === 'email'
-                              ? 'bg-forest/12 text-forest'
-                              : 'hover:bg-bg text-ink-soft'
-                          }`}
-                        >
-                          Email
-                        </button>
+                        </span>
                       </div>
 
                       <Button
@@ -521,10 +506,17 @@ export function ContactPage() {
                     <span className="text-xs uppercase tracking-[0.16em] text-ink-soft font-medium">
                       Phone &amp; WhatsApp
                     </span>
-                    <div className="font-serif text-2xl font-medium text-ink">
-                      <a href={SITE.telHref} className="hover:text-forest transition-colors">
-                        {SITE.phoneRaw}
-                      </a>
+                    <div className="space-y-1">
+                      <div className="font-serif text-2xl font-medium text-ink leading-tight">
+                        <a href={SITE.telHref} className="hover:text-forest transition-colors">
+                          {SITE.phoneRaw}
+                        </a>
+                      </div>
+                      <div className="font-serif text-2xl font-medium text-ink leading-tight">
+                        <a href={SITE.telSecondaryHref} className="hover:text-forest transition-colors">
+                          {SITE.phoneSecondaryRaw}
+                        </a>
+                      </div>
                     </div>
                     <div className="flex flex-wrap gap-2.5 pt-1">
                       <a
@@ -545,6 +537,118 @@ export function ContactPage() {
                       </a>
                     </div>
                   </div>
+                </div>
+              </CursorGlowCard>
+
+              {/* Factory & Export Office Address */}
+              <CursorGlowCard className="p-6 sm:p-7">
+                <a
+                  href={SITE.address.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-start justify-between gap-4"
+                >
+                  <div className="flex items-start gap-4">
+                    <span className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-cream text-forest shrink-0">
+                      <MapPin className="w-5 h-5" aria-hidden="true" />
+                    </span>
+                    <div className="space-y-1">
+                      <span className="text-xs uppercase tracking-[0.16em] text-ink-soft font-medium">
+                        Factory &amp; Export Office
+                      </span>
+                      <div className="font-serif text-lg sm:text-xl font-medium text-ink group-hover:text-forest transition-colors leading-snug">
+                        {SITE.address.line1},
+                        <br />
+                        {SITE.address.short}
+                      </div>
+                      <p className="text-xs text-ink-soft pt-0.5">
+                        Bhadohi Carpet Belt · Open in Google Maps
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="w-5 h-5 text-ink-soft group-hover:text-terracotta shrink-0 transition-colors" />
+                </a>
+              </CursorGlowCard>
+
+              {/* Social Links */}
+              <CursorGlowCard className="p-6 sm:p-7">
+                <div className="flex items-start gap-4">
+                  <span className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-cream text-forest shrink-0">
+                    <Instagram className="w-5 h-5" aria-hidden="true" />
+                  </span>
+                  <div className="space-y-2">
+                    <span className="text-xs uppercase tracking-[0.16em] text-ink-soft font-medium">
+                      Follow Us
+                    </span>
+                    <div className="flex flex-wrap gap-2.5 pt-0.5">
+                      <a
+                        href={SITE.social.instagram}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-bg px-3.5 py-1.5 text-xs font-medium text-ink hover:bg-terracotta hover:text-surface transition-colors"
+                      >
+                        <Instagram className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Instagram ({SITE.social.instagramHandle})</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </a>
+                      <a
+                        href={SITE.social.facebook}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-forest/10 px-3.5 py-1.5 text-xs font-medium text-forest hover:bg-terracotta hover:text-surface transition-colors"
+                      >
+                        <Facebook className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Facebook</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </CursorGlowCard>
+
+              {/* Verified Export & Compliance Credentials */}
+              <CursorGlowCard className="p-6 sm:p-7">
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                      <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-cream text-forest shrink-0">
+                        <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+                      </span>
+                      <span className="text-xs uppercase tracking-[0.16em] text-ink-soft font-medium">
+                        Verified Export Credentials
+                      </span>
+                    </div>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-forest/10 px-3 py-1 text-[11px] font-semibold text-forest">
+                      <BadgeCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                      {SITE.certification}
+                    </span>
+                  </div>
+                  <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                    <div className="sm:col-span-2 rounded-2xl bg-bg px-3.5 py-2.5 flex items-baseline justify-between gap-3">
+                      <dt className="text-[10px] uppercase tracking-[0.14em] text-ink-soft font-medium shrink-0">
+                        GSTIN
+                      </dt>
+                      <dd className="text-xs sm:text-sm font-semibold text-ink tracking-wide">
+                        {SITE.credentials.gstin}
+                      </dd>
+                    </div>
+                    <div className="rounded-2xl bg-bg px-3.5 py-2.5">
+                      <dt className="text-[10px] uppercase tracking-[0.14em] text-ink-soft font-medium">
+                        PAN
+                      </dt>
+                      <dd className="text-xs sm:text-sm font-semibold text-ink mt-0.5 tracking-wide">
+                        {SITE.credentials.pan}
+                      </dd>
+                    </div>
+                    <div className="rounded-2xl bg-bg px-3.5 py-2.5">
+                      <dt className="text-[10px] uppercase tracking-[0.14em] text-ink-soft font-medium">
+                        IEC Code
+                      </dt>
+                      <dd className="text-xs sm:text-sm font-semibold text-ink mt-0.5 tracking-wide">
+                        {SITE.credentials.iec}
+                      </dd>
+                    </div>
+                  </dl>
                 </div>
               </CursorGlowCard>
 

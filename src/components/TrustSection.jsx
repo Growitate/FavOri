@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
-import { Star, ShieldCheck, Layers, Globe } from 'lucide-react';
+import { Star, ShieldCheck, Layers, Globe, BadgeCheck } from 'lucide-react';
 import { TRUST_DATA } from '../data/trust';
 import { CursorGlowCard } from './CursorGlowCard';
 
@@ -9,6 +9,7 @@ const BADGE_ICONS = {
   ShieldCheck,
   Layers,
   Globe,
+  BadgeCheck,
 };
 
 function AnimatedStatValue({ stat }) {
