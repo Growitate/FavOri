@@ -34,9 +34,6 @@ export const SITE = {
   phoneDisplay: '+91 96965 25695',
   phoneRaw: '9696525695',
   telHref: 'tel:+919696525695',
-  phoneSecondaryDisplay: '+91 72670 34592',
-  phoneSecondaryRaw: '7267034592',
-  telSecondaryHref: 'tel:+917267034592',
   whatsappUrl: 'https://wa.me/919696525695',
   whatsappDisplay: '9696525695',
   social: {
