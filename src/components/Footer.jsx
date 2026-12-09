@@ -135,6 +135,15 @@ export function Footer() {
               </li>
               <li>
                 <a
+                  href={SITE.telSecondaryHref}
+                  className="inline-flex items-center gap-2.5 text-cream/90 hover:text-terracotta transition-colors"
+                >
+                  <Phone className="w-4 h-4 text-terracotta shrink-0" aria-hidden="true" />
+                  <span>{SITE.phoneSecondaryDisplay}</span>
+                </a>
+              </li>
+              <li>
+                <a
                   href={SITE.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"

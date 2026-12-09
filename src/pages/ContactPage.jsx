@@ -1,4 +1,4 @@
-  import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
@@ -544,10 +544,17 @@ export function ContactPage() {
                     <span className="text-xs uppercase tracking-[0.16em] text-ink-soft font-medium">
                       Phone &amp; WhatsApp
                     </span>
-                    <div className="font-serif text-2xl font-medium text-ink leading-tight">
-                      <a href={SITE.telHref} className="hover:text-forest transition-colors">
-                        {SITE.phoneRaw}
-                      </a>
+                    <div className="space-y-1">
+                      <div className="font-serif text-xl sm:text-2xl font-medium text-ink leading-tight">
+                        <a href={SITE.telHref} className="hover:text-forest transition-colors">
+                          {SITE.phoneRaw}
+                        </a>
+                      </div>
+                      <div className="font-serif text-xl sm:text-2xl font-medium text-ink leading-tight">
+                        <a href={SITE.telSecondaryHref} className="hover:text-forest transition-colors">
+                          {SITE.phoneSecondaryRaw}
+                        </a>
+                      </div>
                     </div>
                     <div className="flex flex-wrap gap-2.5 pt-1">
                       <a
